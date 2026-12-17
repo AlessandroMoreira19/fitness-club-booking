@@ -1,79 +1,120 @@
-# 🏋️‍♂️ Feitness Club — Sistema Web de Agendamento Fitness
+<div align="center">
+  <h1>Fitness Club Booking</h1>
 
-> *"Mais que fitness. Feitness!"*
+  <p>
+    Sistema web <strong>Full Stack</strong> para gerenciamento e agendamento de aulas personalizadas com Personal Trainers, construído com <strong>Node.js</strong>, <strong>Express</strong>, <strong>MongoDB Atlas</strong> e renderização gráfica em <strong>HTML5 Canvas 2D</strong>.
+  </p>
 
-Aplicação web Full Stack desenvolvida para o gerenciamento e agendamento de aulas personalizadas com Personal Trainers. O sistema conta com interface interativa, renderização gráfica dinâmica via HTML5 Canvas 2D e integração com banco de dados em nuvem (MongoDB Atlas) para controle de vagas por turma e validação de CPF.
-
----
-
-## 🚀 Tecnologias Utilizadas
-
-- **Front-end:** HTML5, CSS3 (Flexbox, Keyframe Animations), JavaScript (ES6+, Fetch API, Canvas 2D API)
-- **Back-end:** Node.js, Express.js
-- **Banco de Dados:** MongoDB Atlas (Driver oficial `mongodb`)
-- **Segurança & Configuração:** `dotenv` para gerenciamento de variáveis de ambiente
-
----
-
-## ⚙️ Funcionalidades
-
-- **Renderização Gráfica em Canvas (`<canvas>`):** Títulos e slogans desenhados dinamicamente com gradientes e sombras via JavaScript, adaptáveis ao redimensionamento da tela.
-- **Sistema de Agendamento Inteligente:**
-  - Painel retrátil com animação `fadeIn` para consulta da grade horária e preenchimento do formulário.
-  - Envio assíncrono de dados (`POST /cadastrar_aulas`) via `fetch` sem recarregar a página.
-  - **Regra de Negócio — Limite de Turma:** Validação no servidor que permite no máximo **4 participantes** por horário (ID da aula de 1 a 12).
-  - **Regra de Negócio — Controle de Duplicidade:** Impede que o mesmo CPF realize múltiplos agendamentos na mesma aula.
-- **Páginas Institucionais:**
-  - **Home:** Apresentação da filosofia do clube, diferenciais, horários de funcionamento e localização integrada via Google Maps.
-  - **Sobre:** Detalhamento da arquitetura do projeto, funcionamento das rotas e referências.
-  - **Autores:** Apresentação dos desenvolvedores responsáveis pelo projeto.
+  <p>
+    <img src="https://img.shields.io/badge/Node.js-Runtime-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
+    <img src="https://img.shields.io/badge/Express-5.3-000000?style=flat-square&logo=express&logoColor=white" alt="Express.js" />
+    <img src="https://img.shields.io/badge/MongoDB_Atlas-6.21-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB Atlas" />
+    <img src="https://img.shields.io/badge/HTML5-Canvas_2D-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5 Canvas" />
+    <img src="https://img.shields.io/badge/JavaScript-Fetch_API-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
+    <img src="https://img.shields.io/badge/CSS3-Responsive-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
+  </p>
+</div>
 
 ---
 
-## 📅 Grade de Aulas Disponíveis
+## Sobre o Projeto
 
-| Horário | ID da Aula | Profissional | Modalidade |
-| :---: | :---: | :--- | :--- |
-| 08h00 | 1 | Davi Pinheiro | Treinamento Funcional |
-| 09h00 | 2 | Davi Pinheiro | HIIT (Treino Intervalado) |
-| 10h00 | 3 | Davi Pinheiro | Core & Abdômen |
-| 11h00 | 4 | Davi Pinheiro | Mobilidade e Alongamento |
-| 12h00 | 5 | Davi Pinheiro | Cross Training |
-| 13h00 | 6 | Davi Pinheiro | Power Lifting |
-| 14h00 | 7 | Alessandro Moreira | Pilates Funcional |
-| 15h00 | 8 | Alessandro Moreira | Yoga & Respiração |
-| 16h00 | 9 | Alessandro Moreira | Zumba Fitness |
-| 17h00 | 10 | Alessandro Moreira | Ritmos (Dance Workout) |
-| 18h00 | 11 | Alessandro Moreira | Spinning (Bike Indoor) |
-| 19h00 | 12 | Alessandro Moreira | Relaxamento e Meditação |
+O **Fitness Club Booking** digitaliza o fluxo de reserva de sessões de treino em academias e estúdios personalizados, substituindo controles manuais de lotação por validações consistentes no servidor e persistência em nuvem.
+
+A plataforma oferece páginas institucionais completas, composição tipográfica e visual renderizada dinamicamente via **HTML5 Canvas 2D** e um painel retrátil de inscrição assíncrona integrado ao **MongoDB Atlas** para garantir respeito ao limite de vagas por turma e unicidade de CPF em cada horário.
 
 ---
 
-## 📁 Estrutura de Diretórios
+## Funcionalidades Principais
+
+- **Agendamento assíncrono em painel retrátil:** gaveta interativa (`#painel`) com transição animada que consulta a grade de horários e envia matrículas via `fetch` (`POST /cadastrar_aulas`) sem recarregar a página.
+- **Controle automático de capacidade por turma:** validação no backend que limita cada horário da grade (IDs `1` a `12`, das `08h00` às `19h00`) a no máximo **4 participantes**.
+- **Prevenção de agendamentos duplicados:** verificação de unicidade combinando `{ cpf, horario }` no banco de dados antes de confirmar novas reservas.
+- **Renderização gráfica adaptativa em HTML5 Canvas 2D:** banners tipográficos desenhados programaticamente com gradientes e sombras (`home.js`, `agendamentos.js` e `sobre.js`), recalculados automaticamente no evento `resize` da janela.
+- **Navegação institucional completa:** páginas dedicadas de **Home** (apresentação, diferenciais e mapa), **Agendamentos** (grade de 12 modalidades e reserva), **Sobre** (arquitetura do sistema) e **Autores**.
+
+---
+
+## Arquitetura & Decisões Técnicas
+
+- **Regras de negócio garantidas no servidor (`servidor.js`):** o endpoint `POST /cadastrar_aulas` executa `countDocuments({ horario })` para validar a lotação máxima de 4 vagas e `findOne({ cpf, horario })` para bloquear inscrições repetidas antes de persistir via `insertOne` na coleção `Agendamentos` (banco `DataBase`).
+- **Comunicação assíncrona JSON (`public/agendamentos.js`):** interceptação do envio do formulário no cliente com `preventDefault()`, serialização JSON dos campos `usuario`, `cpf` e `horario` via Fetch API e exibição imediata da resposta textual retornada pela API Express.
+- **Entrega estática desacoplada no Express 5:** middlewares `express.static` servem as interfaces de `views/` e os ativos de `public/`, mantendo rotas enxutas (`GET /`, `GET /home` e `POST /cadastrar_aulas`).
+- **Configuração por variáveis de ambiente (`dotenv`):** porta HTTP (`PORT`) e string de conexão do cluster (`MONGO_URI`) isoladas em arquivo `.env` fora do controle de versão.
+
+---
+
+## Stack Tecnológica
+
+| Camada | Tecnologias / Pacotes (`package.json`) |
+| :--- | :--- |
+| **Back-end** | Node.js, `express` (`^5.3.0`), `dotenv` (`^16.6.1`) |
+| **Banco de Dados** | MongoDB Atlas — Driver oficial `mongodb` (`^6.21.0`) |
+| **Front-end** | HTML5, CSS3 (Flexbox & Keyframe Animations), JavaScript ES6+ (`fetch`, HTML5 Canvas 2D API) |
+
+---
+
+## Estrutura do Projeto
 
 ```text
-feitness-club/
-├── public/                     # Recursos estáticos (CSS, JS client-side e Imagens)
-│   ├── agendamentos.js         # Lógica do painel, Canvas e requisição Fetch (POST)
-│   ├── home.js                 # Renderização do Canvas da página inicial
-│   ├── sobre.js                # Renderização do Canvas da página Sobre
-│   ├── main.css                # Estilização global, animações e responsividade
-│   ├── feitness_club.png       # Logotipo oficial
-│   ├── Tabela.png              # Grade visual de horários e IDs das aulas
-│   ├── Gym-Home.jpg            # Banner da página Home
-│   ├── Gym-Agendamentos.jpg    # Banner da página de Agendamentos
-│   ├── Gym-Sobre.jpg           # Banner da página Sobre
-│   ├── Autores.jpg             # Foto dos autores do projeto
-│   └── favicon.ico             # Ícone da aba do navegador
-│
-├── views/                      # Interfaces de usuário (Páginas HTML)
-│   ├── home.html               # Página principal
-│   ├── agendamentos.html       # Página de marcação de aulas
-│   ├── sobre.html              # Documentação visual e referências
-│   └── autores.html            # Informações da equipe
-│
-├── .env.example                # Modelo de variáveis de ambiente
-├── .gitignore                  # Arquivos ignorados pelo Git (node_modules, .env)
-├── package.json                # Dependências e scripts do projeto
-├── servidor.js                 # Servidor Node.js/Express e rotas da API
-└── README.md                   # Documentação do repositório
+fitness-club-booking/
+├── servidor.js                 # Servidor Express 5, conexão MongoDB e rota POST /cadastrar_aulas
+├── package.json                # Dependências do projeto (express, mongodb, dotenv)
+├── views/
+│   ├── home.html               # Página inicial institucional
+│   ├── agendamentos.html       # Grade de horários e painel retrátil de reserva
+│   ├── sobre.html              # Visão geral técnica e referências do sistema
+│   └── autores.html            # Apresentação dos desenvolvedores
+└── public/
+    ├── agendamentos.js         # Controle do painel retrátil, Canvas 2D e requisição Fetch (POST)
+    ├── home.js                 # Renderização responsiva em Canvas 2D da Home
+    ├── sobre.js                # Renderização responsiva em Canvas 2D da página Sobre
+    ├── main.css                # Estilos globais, layout responsivo e animações
+    ├── Tabela.png              # Grade visual das 12 aulas e horários disponíveis
+    ├── feitness_club.png       # Logotipo do projeto
+    ├── Gym-Home.jpg            # Imagem de destaque da Home
+    ├── Gym-Agendamentos.jpg    # Imagem de destaque de Agendamentos
+    ├── Gym-Sobre.jpg           # Imagem de destaque da página Sobre
+    ├── Autores.jpg             # Foto da equipe
+    └── favicon.ico             # Ícone do navegador
+```
+
+---
+
+## Como Executar Localmente
+
+### Pré-requisitos
+- **Node.js** 18+ e **npm**
+- Instância MongoDB local ou cluster gratuito no [MongoDB Atlas](https://www.mongodb.com/atlas)
+
+### Passo a passo
+
+1. **Clone o repositório e instale as dependências:**
+   ```bash
+   git clone https://github.com/AlessandroMoreira19/fitness-club-booking.git
+   cd fitness-club-booking
+   npm install
+   ```
+
+2. **Configure o arquivo `.env` na raiz do projeto:**
+   Crie um arquivo `.env` definindo a porta do servidor e a URI de conexão do MongoDB lidas em `servidor.js`:
+   ```env
+   PORT=3000
+   MONGO_URI=mongodb+srv://<usuario>:<senha>@<seu-cluster>.mongodb.net/?retryWrites=true&w=majority
+   ```
+
+3. **Inicie o servidor:**
+   ```bash
+   node servidor.js
+   ```
+   Acesse `http://localhost:3000` no navegador.
+
+---
+
+## Autor
+
+Desenvolvido por **Alessandro Moreira**
+
+- **Portfólio:** [alessandromoreira19.vercel.app](https://alessandromoreira19.vercel.app)
+- **Página do Projeto:** [alessandromoreira19.vercel.app/projetos/feitness-club](https://alessandromoreira19.vercel.app/projetos/feitness-club)
+- **GitHub:** [@AlessandroMoreira19](https://github.com/AlessandroMoreira19)
