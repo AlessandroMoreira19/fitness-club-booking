@@ -6,6 +6,12 @@
   </p>
 
   <p>
+    <a href="https://fitness-club-booking.vercel.app" target="_blank">
+      <img src="https://img.shields.io/badge/Demo_ao_Vivo-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Acessar Demo ao Vivo" />
+    </a>
+  </p>
+
+  <p>
     <img src="https://img.shields.io/badge/Node.js-Runtime-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
     <img src="https://img.shields.io/badge/Express-5.3-000000?style=flat-square&logo=express&logoColor=white" alt="Express.js" />
     <img src="https://img.shields.io/badge/MongoDB_Atlas-6.21-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB Atlas" />
@@ -115,6 +121,7 @@ fitness-club-booking/
 
 Desenvolvido por **Alessandro Moreira**
 
+- **Demo ao Vivo:** [fitness-club-booking.vercel.app](https://fitness-club-booking.vercel.app)
 - **Portfólio:** [alessandromoreira19.vercel.app](https://alessandromoreira19.vercel.app)
 - **Página do Projeto:** [alessandromoreira19.vercel.app/projetos/fitness-club-booking](https://alessandromoreira19.vercel.app/projetos/fitness-club-booking)
 - **GitHub:** [@AlessandroMoreira19](https://github.com/AlessandroMoreira19)
