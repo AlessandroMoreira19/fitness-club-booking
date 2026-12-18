@@ -116,5 +116,5 @@ fitness-club-booking/
 Desenvolvido por **Alessandro Moreira**
 
 - **Portfólio:** [alessandromoreira19.vercel.app](https://alessandromoreira19.vercel.app)
-- **Página do Projeto:** [alessandromoreira19.vercel.app/projetos/feitness-club](https://alessandromoreira19.vercel.app/projetos/feitness-club)
+- **Página do Projeto:** [alessandromoreira19.vercel.app/projetos/fitness-club-booking](https://alessandromoreira19.vercel.app/projetos/fitness-club-booking)
 - **GitHub:** [@AlessandroMoreira19](https://github.com/AlessandroMoreira19)
